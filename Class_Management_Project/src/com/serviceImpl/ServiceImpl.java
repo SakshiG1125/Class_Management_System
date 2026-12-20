@@ -19,16 +19,12 @@ public class ServiceImpl implements Service {
 //	Less flexible	                          More flexible
 //	Uses length                               Uses size()
 	Scanner sc = new Scanner(System.in);
-	
+
 	List<Course> courseList = new ArrayList<Course>();
 	List<Faculty> facultyList = new ArrayList<Faculty>();
 	List<Batch> batchList = new ArrayList<Batch>();
 	List<Student> studentList = new ArrayList<Student>();
-	
-	Course course = new Course();
-	Faculty faculty = new Faculty();
-	Batch batch = new Batch();
-	Student student = new Student();
+
 	boolean isCourseAdded = false;
 	boolean isFacultyAdded = false;
 	boolean isBatchAdded = false;
@@ -36,72 +32,144 @@ public class ServiceImpl implements Service {
 
 	@Override
 	public void addCourse() {
+		Course course = new Course();
+
 		System.out.println("Enter the course Id: ");
-		int cId =sc.nextInt();
-		course.setCid(cId);
+		int cId = sc.nextInt();
+
+		// Check duplicate Course ID
+		for (Course co : courseList) {
+
+			if (co.getCid() == cId) {
+				System.out.println("Course ID already exists!");
+				return;
+			}
+		}
 
 		System.out.println("Enter the Course Name: ");
 		String cName = sc.next();
+
+		course.setCid(cId);
 		course.setCname(cName);
-		
+
 		courseList.add(course);
 
-		isCourseAdded = true;
 		System.out.println("Course added!");
-		
 
 	}
 
 	@Override
 	public void displayCourseDetails() {
-		if (isCourseAdded = true){
-			for(Course c : courseList) {
-				System.out.println(c);
-			}
-		}else {
-			System.out.println("Add the course Details First! ");
-			addCourse();
+		if (courseList.isEmpty()) {
+			System.out.println("No course details available");
+			return;
 		}
-		
+
+		for (Course c : courseList) {
+			System.out.println(c);
+		}
 
 	}
 
 	@Override
 	public void addFaculty() {
+		Faculty faculty = new Faculty();
+
 		System.out.println("Enter Faculty id: ");
 		int Fid = sc.nextInt();
-		System.out.println("Enter Faculty Name: ");
-		String Fname =sc.next();
-		
-		System.out.println("Enter the Course Id to assign to Faculty: ");
-		int Cid =sc.nextInt();
-		
-		for(Course c:courseList) {
-			if(c.getCid()==Cid) {
-				faculty.setCourse(c);
-				
+
+		for (Faculty f : facultyList) {
+			if (f.getFid() == Fid) {
+				System.out.println("Faculty Id already exsits.");
+				return;
 			}
-			
 		}
-		
+
+		System.out.println("Enter Faculty Name: ");
+		String Fname = sc.next();
+
+		System.out.println("Enter the Course Id to assign to Faculty: ");
+		int Cid = sc.nextInt();
+		boolean courseFound = false;
+
+		for (Course c : courseList) {
+			if (c.getCid() == Cid) {
+				faculty.setCourse(c);
+				courseFound = true;
+				break;
+			}
+
+		}
+		if (courseFound) {
+			faculty.setFid(Fid);
+			faculty.setFname(Fname);
+
+			facultyList.add(faculty);
+			System.out.println("Faculty details added successfully!");
+		} else {
+			System.out.println("Enter valid Id.");
+		}
 
 	}
 
 	@Override
 	public void displayFacultyDetails() {
-		// TODO Auto-generated method stub
+		if (facultyList.isEmpty()) {
+			System.out.println("No Faculty details available");
+			return;
+		}
+
+		for (Faculty f : facultyList) {
+
+			System.out.println(f.getFid());
+			System.out.println(f.getFname());
+			System.out.println(f.getCourse().getCname());
+
+		}
 
 	}
 
 	@Override
 	public void addBatch() {
-		// TODO Auto-generated method stub
+		Batch batch = new Batch();
+
+		System.out.println("Enter Batch Id: ");
+		int Bid = sc.nextInt();
+
+		for (Batch b : batchList) {
+			if (b.getBid() == Bid) {
+				System.out.println("Batch Id already exsits");
+				return;
+			}
+		}
+		System.out.println("Enter Batch Name: ");
+		String Bname = sc.next();
+
+		System.out.println("Enter Faculty id to assign to Batch: ");
+		boolean facultyFound = false;
+		int Fid = sc.nextInt();
+		for (Faculty f : facultyList) {
+			if (f.getFid() == Fid) {
+				batch.setFaculty(f);
+				facultyFound = true;
+				break;
+
+			}
+		}
+		if (facultyFound) {
+			batch.setBid(Bid);
+			batch.setBname(Bname);
+			batchList.add(batch);
+			System.out.println("Batch added successfully!");
+		} else {
+			System.out.println("Invalid FacultyId");
+		}
 
 	}
 
 	@Override
 	public void addStudent() {
-		// TODO Auto-generated method stub
+		Student student = new Student();
 
 	}
 
